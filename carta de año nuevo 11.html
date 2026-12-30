@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#293d52">
+<title>Un año en pequeñas piezas</title>
+<style>
+  :root{
+    --night:#293d52;
+    --night-deep:#1f3042;
+    --paper:#fffaf1;
+    --paper-warm:#f5ebdc;
+    --ink:#3c4145;
+    --muted:#686861;
+    --wine:#85545e;
+    --wine-dark:#69424b;
+    --gold:#c9a66e;
+    --sage:#e8ede3;
+    --rose:#f4e4df;
+    --blue:#e5ecee;
+    --line:#dfd1bb;
+    --shadow:0 16px 38px rgba(14,26,39,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--night-deep);color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif;line-height:1.65}
+  button{font:inherit;cursor:pointer}
+  button:disabled{cursor:default;opacity:.68;transform:none!important;box-shadow:none!important}
+  .hidden{display:none!important}
+  button:focus-visible,summary:focus-visible{outline:3px solid #c9a66e;outline-offset:4px}
+
+  /* Portada con papel, pocos adornos y una cuenta regresiva clara. */
+  .cover{min-height:100svh;display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:hidden;padding:26px 16px 32px;
+    background:radial-gradient(ellipse at 10% 14%,rgba(206,157,135,.22),transparent 30%),radial-gradient(ellipse at 90% 82%,rgba(147,167,174,.17),transparent 28%),linear-gradient(145deg,#3a4d63 0%,#293d52 48%,#1e2d3e 100%)}
+  .cover:before,.cover:after{content:"";position:absolute;pointer-events:none;z-index:-1;border:1px solid rgba(239,213,169,.16);border-radius:50%}
+  .cover:before{width:320px;height:320px;left:-175px;bottom:-185px;box-shadow:0 0 0 24px rgba(239,213,169,.025)}
+  .cover:after{width:240px;height:240px;right:-135px;top:-120px;box-shadow:0 0 0 20px rgba(239,213,169,.025)}
+  .cover-inner{width:min(100%,700px);position:relative;text-align:center;padding:clamp(25px,5vw,46px) clamp(20px,5vw,54px) 30px;color:var(--ink);background:radial-gradient(rgba(95,70,43,.035) .65px,transparent .65px),linear-gradient(155deg,#fffaf1 0%,#f7eddf 100%);background-size:9px 9px,100% 100%;border:1px solid rgba(223,201,165,.85);border-radius:9px;box-shadow:var(--shadow)}
+  .cover-inner:before{content:"";position:absolute;inset:7px;border:1px solid rgba(176,143,98,.25);pointer-events:none;border-radius:5px}
+  .cover-ribbon{width:58px;height:6px;margin:0 auto 20px;background:linear-gradient(90deg,#b98972,#cfb278,#b98972);border-radius:2px}
+  .eyebrow{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--wine-dark);font-weight:bold}
+  .cover h1{font:normal clamp(2.15rem,6.5vw,3.65rem)/1.1 Georgia,"Times New Roman",serif;max-width:600px;margin:15px auto 16px;letter-spacing:-.03em;color:#303c49}
+  .cover-copy{max-width:500px;margin:0 auto;color:#5e5d57;font-size:.98rem;text-align:center}
+  .cover-divider{height:1px;width:min(100%,250px);margin:22px auto 18px;position:relative;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .cover-divider:after{content:"";position:absolute;width:7px;height:7px;left:calc(50% - 3.5px);top:-3px;background:#c8a36b;border:1px solid #f7ecdc;transform:rotate(45deg)}
+  .timer-heading{font-size:.78rem;color:#6e5c50;letter-spacing:.04em;margin:0 0 11px}
+  .timer{display:flex;justify-content:center;gap:clamp(6px,2vw,12px);margin:0 auto;max-width:420px}
+  .time-unit{width:78px;max-width:23%;padding:10px 3px 9px;background:rgba(255,255,255,.68);border:1px solid #e2d1b6;border-radius:5px}
+  .time-number{font:normal clamp(1.4rem,4.5vw,1.8rem)/1 Georgia,serif;color:#34465a;display:block;margin-bottom:7px;font-variant-numeric:tabular-nums}
+  .time-label{font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:#7b6e60}
+  .timer-note{font-size:.8rem;color:#6f665c;min-height:2.8em;margin:12px auto 17px;max-width:460px}
+  .cover-actions{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .primary-btn,.preview-btn{display:inline-flex;justify-content:center;align-items:center;border-radius:5px;padding:11px 22px;min-height:45px;max-width:100%;border:1px solid #71444d;background:#805058;color:#fff8ef;box-shadow:0 3px 0 rgba(74,42,48,.12);font-weight:bold;transition:background .18s,box-shadow .18s,transform .18s}
+  .primary-btn:hover:not(:disabled){background:#6e4149;transform:translateY(-1px)}
+  .preview-btn{background:transparent;color:var(--wine-dark);border-color:#cbb6a4;box-shadow:none;font-size:.88rem;padding:9px 17px;min-height:40px}
+  .preview-btn:hover{background:rgba(255,255,255,.55)}
+
+  /* El cuaderno conserva el aspecto de papel del diseño anterior, con tarjetas simples. */
+  .app{min-height:100vh;padding:22px 13px 42px;background:radial-gradient(ellipse at 7% 12%,rgba(198,163,106,.1),transparent 24%),radial-gradient(ellipse at 92% 84%,rgba(176,126,126,.1),transparent 26%),linear-gradient(145deg,#30465b 0%,#1f3042 100%)}
+  .book{width:min(100%,980px);margin:0 auto;background:var(--paper);position:relative;box-shadow:var(--shadow);border:1px solid #d4c2a5;overflow:hidden;border-radius:8px;background-image:radial-gradient(rgba(100,77,49,.035) .65px,transparent .65px),linear-gradient(105deg,rgba(255,255,255,.2),transparent 38%,rgba(150,115,73,.025));background-size:9px 9px,100% 100%}
+  .book:before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(90deg,rgba(108,83,56,.07),transparent);pointer-events:none}
+  .book-header{padding:15px clamp(18px,4vw,40px);border-bottom:1px solid #d9ccb6;background:rgba(239,226,206,.58);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .brand{font:normal 1rem Georgia,serif;color:var(--wine-dark);letter-spacing:.015em}
+  .header-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .mini-date{font-size:.68rem;color:#797568;letter-spacing:.07em;text-transform:uppercase}
+  .cover-return{font-size:.75rem;color:var(--wine-dark);border:1px solid #cdbba0;background:#fffaf2;border-radius:4px;padding:6px 10px}
+  .cover-return:hover{background:#f1e5d5}
+  .home-view{padding:clamp(24px,5vw,48px)}
+  .small-script{font-family:"Segoe Script","Bradley Hand","Comic Sans MS",cursive;color:var(--wine);font-size:1.02rem;display:block;text-align:center}
+  .home-title{font:normal clamp(2rem,5.7vw,3.2rem)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.03em;margin:12px auto 17px;max-width:700px;text-align:center;color:#343b3d}
+  .home-intro{max-width:650px;margin:0 auto;color:#625f57;font-size:.96rem;text-align:center}
+  .hand-rule{height:1px;position:relative;margin:27px auto 29px;max-width:520px;background:linear-gradient(90deg,transparent,#c6a36a,transparent)}
+  .hand-rule:after{content:"";position:absolute;left:calc(50% - 3.5px);top:-3px;width:7px;height:7px;background:var(--paper);border:1px solid #c6a36a;transform:rotate(45deg)}
+  .choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+  .choice-card{position:relative;text-align:center;border:1px solid rgba(87,71,52,.19);padding:0;background:#f8f1e4;color:var(--ink);box-shadow:0 3px 0 rgba(83,66,46,.07);min-height:240px;transition:box-shadow .18s,transform .18s;display:flex;flex-direction:column;align-items:stretch;border-radius:8px;overflow:hidden}
+  .choice-card:nth-child(1){background:linear-gradient(150deg,#e8ece1,#e2e8db)}
+  .choice-card:nth-child(2){background:linear-gradient(150deg,#f5e5df,#efddd7)}
+  .choice-card:nth-child(3){background:linear-gradient(150deg,#e7edef,#dfe8e9)}
+  .choice-card:hover{box-shadow:0 7px 13px rgba(48,48,48,.09);transform:translateY(-2px)}
+  .choice-content{padding:25px 17px 21px;display:flex;flex-direction:column;align-items:center;flex:1;width:100%}
+  .choice-symbol{width:37px;height:37px;border:1px solid rgba(118,91,81,.2);border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:rgba(255,255,255,.54);font-size:1.25rem;color:var(--wine-dark)}
+  .choice-card h2{font:normal 1.35rem/1.2 Georgia,"Times New Roman",serif;margin:3px 0 11px;color:#543c40}
+  .choice-card p{font-size:.85rem;color:#625f58;line-height:1.62;margin:0 0 17px;text-align:center}
+  .choice-link{margin-top:auto;font-size:.8rem;color:var(--wine-dark);font-weight:bold;border-bottom:1px solid rgba(100,62,70,.35);padding-bottom:2px}
+  .footer-sign{font:normal 1.05rem Georgia,serif;color:var(--wine);text-align:center;margin:27px 4px 0}
+  .view{padding:clamp(24px,5vw,48px);min-height:500px}
+  .view-topline{margin-bottom:7px;text-align:center;color:#8a785f;font-size:.67rem;text-transform:uppercase;letter-spacing:.13em}
+  .view-title{font:normal clamp(2rem,5.4vw,3rem)/1.12 Georgia,"Times New Roman",serif;margin:8px auto 12px;letter-spacing:-.03em;text-align:center;color:#343b3d;max-width:740px}
+  .view-lead{max-width:690px;color:#696459;margin:0 auto 26px;text-align:center;font-size:.95rem}
+  .paper-note{position:relative;background:#fbf6ea;border:1px solid #dfd0b6;padding:clamp(22px,4vw,32px);box-shadow:0 3px 0 rgba(90,68,42,.05);margin:22px auto;max-width:790px;border-radius:7px}
+  .paper-note h3{font:normal 1.48rem/1.22 Georgia,"Times New Roman",serif;color:var(--wine-dark);margin:7px 0 14px;text-align:center}
+  .paper-note p{margin:0 0 13px;text-align:left}
+  .paper-note p:last-child{margin-bottom:0}
+  .little-label{display:block;text-align:center;font-size:.65rem;letter-spacing:.11em;text-transform:uppercase;color:#8c7551}
+  .letter-stack{display:grid;grid-template-columns:1fr 1fr;gap:17px;max-width:850px;margin:0 auto}
+  .thought-paper{background:#efe7db;position:relative;border:1px solid #d7cbb6;padding:23px 21px;margin:0;box-shadow:0 3px 0 rgba(80,61,39,.05);border-radius:7px;min-width:0}
+  .thought-paper:nth-child(even){background:#e8ede3;border-color:#d3dccd}
+  .thought-paper h3{font:normal 1.35rem/1.23 Georgia,"Times New Roman",serif;color:var(--wine-dark);margin:8px 0 12px;text-align:center}
+  .guide-copy{font-size:.91rem;color:#605b52;text-align:left;margin:0;line-height:1.75}
+  .memory-intro{background:#e8ede3;padding:15px 19px;border-top:1px solid #cfd8c8;border-bottom:1px solid #cfd8c8;color:#515b50;margin:22px auto 26px;max-width:760px;font-family:Georgia,"Times New Roman",serif;font-size:1rem;text-align:center;border-radius:4px}
+  .section-kicker{display:flex;align-items:center;gap:12px;margin:30px 0 14px;color:var(--wine-dark);font-size:.71rem;letter-spacing:.12em;text-transform:uppercase;text-align:center;justify-content:center}
+  .section-kicker:before,.section-kicker:after{content:"";height:1px;background:#d2c2a8;flex:1;max-width:160px}
+  .memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 17px;align-items:stretch}
+  .memory-card{position:relative;padding:19px 19px 18px;background:#fbf4e7;border:1px solid #dfd0b6;box-shadow:0 3px 0 rgba(90,68,42,.045);border-radius:7px;min-width:0}
+  .memory-card:nth-child(4n+2){background:#f4e8df}
+  .memory-card:nth-child(4n+3){background:#e8ede3;border-color:#d1d7c9}
+  .memory-card:nth-child(4n){background:#e6ecee;border-color:#cbd5d8}
+  .memory-card.real{background:#e8ede3;border-color:#c8d0bc}
+  .memory-date{display:block;width:fit-content;max-width:100%;color:#765940;background:#e8d8bb;padding:4px 9px;font-size:.67rem;letter-spacing:.035em;margin:0 auto 12px;text-align:center;border-radius:3px}
+  .memory-card h4{font:normal 1.22rem/1.27 Georgia,"Times New Roman",serif;margin:0 0 10px;color:#45443e;text-align:center}
+  .memory-card p{font-size:.87rem;color:#625e55;margin:0;line-height:1.68;text-align:left}
+  .memory-card details{margin-top:13px;text-align:center}
+  .memory-card summary{font-size:.79rem;color:var(--wine-dark);cursor:pointer;display:inline-block;border-bottom:1px dashed #a88a7a;padding-bottom:2px;list-style:none}
+  .memory-card summary::-webkit-details-marker{display:none}
+  .memory-card details>p{margin-top:12px;padding-top:11px;border-top:1px dashed #d3c2a7;font-size:.83rem;text-align:left}
+  .memory-parts{display:grid;gap:9px;margin-top:12px;text-align:left}
+  .memory-part{background:rgba(255,255,255,.44);border:1px solid rgba(145,126,97,.12);padding:11px 12px;border-radius:5px}
+  .memory-part strong{display:block;color:#5c4a43;font-size:.85rem;margin-bottom:4px}
+  .memory-part p{font-size:.83rem;margin:0}
+  .free-memories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+  .free-note{background:#e8ede3;padding:19px 20px;border:1px solid #cbd2c2;position:relative;box-shadow:0 3px 0 rgba(70,65,47,.04);border-radius:7px;min-width:0}
+  .free-note:nth-child(2){background:#f4e4df;border-color:#dfc6bd}
+  .free-note:nth-child(3){background:#f5ecdc;border-color:#e2d5bd}
+  .free-note:nth-child(4){background:#e5ecee;border-color:#c8d1d3}
+  .free-note h4{font:normal 1.16rem/1.25 Georgia,"Times New Roman",serif;margin:0 0 9px;text-align:left;color:#4a4440}
+  .free-note p{font-size:.86rem;color:#655f55;margin:0;text-align:left;line-height:1.7}
+  .end-strip{margin:28px 0 6px;padding:17px 14px;text-align:center;border-top:1px solid #d7c9b2;border-bottom:1px solid #d7c9b2;color:#81694a;font:italic 1rem Georgia,"Times New Roman",serif}
+  .back-to-home{display:block;width:fit-content;max-width:100%;margin:30px auto 0;padding:10px 19px;border:1px solid #bca98a;border-radius:5px;background:#f3e6d4;color:var(--wine-dark);box-shadow:0 2px 0 rgba(83,66,46,.05);font-size:.83rem;font-weight:bold;text-align:center;transition:background .18s}
+  .back-to-home:hover{background:#ead9c0}
+
+  /* Pequeños ajustes del cuaderno interior: papel, detalles discretos y mejor jerarquía. */
+  .book-header{
+    padding:17px clamp(18px,4vw,40px);
+    background:linear-gradient(108deg,#efe2cc 0%,#f7f0e5 52%,#e8ede3 100%);
+    border-bottom:1px solid #d7c5a8;
+  }
+  .brand{font-size:1.08rem;letter-spacing:.01em}
+  .header-actions{gap:8px}
+  .mini-date{
+    font-size:.76rem;text-transform:none;letter-spacing:.015em;color:#765f4c;
+    padding:6px 10px;border-left:2px solid #c9a66e;background:rgba(255,250,241,.52);
+    line-height:1.45;max-width:100%;
+  }
+  .home-view{padding:clamp(25px,5vw,49px)}
+  .home-title{max-width:690px;line-height:1.14;margin-top:14px}
+  .home-intro{line-height:1.82;max-width:670px}
+  .hand-rule{margin:30px auto 31px;max-width:470px}
+  .choice-grid{gap:17px}
+  .choice-card{
+    border-radius:4px;border-color:rgba(87,71,52,.21);box-shadow:0 2px 0 rgba(83,66,46,.055);
+    overflow:hidden;min-height:246px;
+  }
+  .choice-card:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:#aab69e}
+  .choice-card:nth-child(2):before{background:#c99e9a}
+  .choice-card:nth-child(3):before{background:#9ab3c0}
+  .choice-card:hover{box-shadow:0 6px 13px rgba(48,48,48,.075);transform:translateY(-2px)}
+  .choice-content{padding:27px 18px 22px}
+  .choice-symbol{width:39px;height:39px;margin-bottom:13px;background:rgba(255,255,255,.48);border-radius:50%}
+  .choice-card h2{font-size:1.39rem;line-height:1.25}
+  .choice-card p{line-height:1.72;font-size:.88rem}
+  .choice-link{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    border:1px solid rgba(100,62,70,.28);border-bottom-color:rgba(100,62,70,.28);
+    border-radius:3px;background:rgba(255,250,241,.42);padding:6px 11px;font-size:.78rem;
+  }
+  .footer-sign{margin-top:30px}
+  .view{padding:clamp(25px,5vw,49px)}
+  .view-topline{font-size:.69rem;letter-spacing:.15em;color:#8c785e}
+  .view-title{line-height:1.14;margin-top:10px;margin-bottom:16px}
+  .view-lead{line-height:1.8;max-width:700px;margin-bottom:30px}
+  .paper-note{
+    border-radius:3px;border-left:3px solid #c6b08f;box-shadow:0 2px 0 rgba(90,68,42,.045);
+    padding:clamp(22px,4vw,33px);line-height:1.8;
+  }
+  .paper-note[style*="background:#e7ebdf"]{border-left-color:#9caf91!important}
+  .paper-note h3{line-height:1.3}
+  .thought-paper{border-radius:3px;border-top:3px solid #c7af94;box-shadow:0 2px 0 rgba(80,61,39,.045)}
+  .thought-paper:nth-child(even){border-top-color:#aab99e}
+  .guide-copy{line-height:1.82}
+  .memory-view .view-title{margin-bottom:16px}
+  .memory-view .view-lead{margin-bottom:29px}
+  .section-kicker{
+    margin:31px 0 12px;color:#78545a;font:normal 1.37rem/1.25 Georgia,"Times New Roman",serif;
+    letter-spacing:0;text-transform:none;gap:13px;
+  }
+  .section-kicker:before,.section-kicker:after{background:#d8c8b0;max-width:170px}
+  .memory-intro{
+    background:#eef0e8;border:0;border-left:3px solid #a9b99d;border-radius:0;
+    padding:13px 17px;margin:0 auto 20px;max-width:760px;
+    color:#565b50;font:normal .91rem/1.75 "Trebuchet MS",Arial,sans-serif;text-align:left;
+  }
+  .memory-grid{gap:16px;align-items:start}
+  .memory-card{
+    padding:20px 20px 19px;border-radius:3px;border:1px solid #e0d2bb;
+    border-top:3px solid #c9b38f;box-shadow:0 2px 0 rgba(90,68,42,.035);background:#fbf6eb;
+  }
+  .memory-card:nth-child(4n+2){background:#f7eee7;border-top-color:#c99f9a}
+  .memory-card:nth-child(4n+3){background:#edf0e8;border-color:#d4dccd;border-top-color:#a9b99d}
+  .memory-card:nth-child(4n){background:#eaf0f1;border-color:#d0dadd;border-top-color:#9bb5c0}
+  .memory-card.real{background:#edf0e7;border-color:#cbd4c3;border-top-color:#95a98a}
+  .memory-date{
+    width:auto;background:transparent;padding:0;margin:0 0 9px;text-align:left;border-radius:0;
+    color:#896a48;font-size:.65rem;letter-spacing:.09em;text-transform:uppercase;
+  }
+  .memory-card h4{text-align:left;font-size:1.24rem;line-height:1.3;margin:0 0 11px;color:#49433e}
+  .memory-card p{font-size:.88rem;line-height:1.78}
+  .memory-card details{margin-top:14px;text-align:left}
+  .memory-card summary{
+    display:inline-flex;align-items:center;gap:9px;font-size:.77rem;color:#714950;cursor:pointer;
+    border:1px solid #cfbda3;border-radius:3px;padding:6px 10px;background:rgba(255,250,241,.58);
+    text-decoration:none;list-style:none;line-height:1.35;transition:background .16s,border-color .16s;
+  }
+  .memory-card summary:hover{background:#fffaf1;border-color:#bda587}
+  .memory-card summary:after{content:"+";font-size:1rem;line-height:1;color:#98734f}
+  .memory-card details[open] summary:after{content:"−"}
+  .memory-card summary::-webkit-details-marker{display:none}
+  .memory-card details>p{margin-top:12px;padding:12px 0 0;border-top:1px dashed #d3c2a7;font-size:.85rem;text-align:left}
+  .memory-parts{gap:10px;margin-top:13px}
+  .memory-part{border-radius:3px;background:rgba(255,255,255,.44);padding:12px 13px}
+  .memory-part strong{font-size:.87rem;line-height:1.45}
+  .memory-part p{font-size:.85rem;line-height:1.74}
+  .free-memories{gap:15px}
+  .free-note{
+    border-radius:3px;box-shadow:none;padding:20px 20px 21px;border-top:3px solid #9daf93;
+    background:#edf0e8;
+  }
+  .free-note:nth-child(2){background:#f7eae5;border-color:#e0c9c0;border-top-color:#c99f9a}
+  .free-note:nth-child(3){background:#f5eedf;border-color:#e2d6bf;border-top-color:#c8b083}
+  .free-note:nth-child(4){background:#eaf0f1;border-color:#cdd8db;border-top-color:#99b4c0}
+  .free-note h4{font-size:1.19rem;margin-bottom:10px;line-height:1.33}
+  .free-note p{font-size:.88rem;line-height:1.78}
+  .back-to-home{border-radius:3px;box-shadow:none;padding:10px 18px;margin-top:29px}
+  .back-to-home:hover{background:#eee0ca}
+
+  @media(max-width:760px){
+    .choice-grid{grid-template-columns:1fr;gap:13px;padding:0 1px}
+    .choice-card{min-height:0}
+    .choice-content{padding:21px 20px 19px}
+    .choice-card p{max-width:380px;margin-left:auto;margin-right:auto}
+    .letter-stack,.memory-grid,.free-memories{grid-template-columns:1fr}
+    .view{min-height:initial}
+    .book-header{justify-content:center;text-align:center}
+    .header-actions{justify-content:center}
+    .app{padding:12px 8px 26px}
+  }
+  @media(max-width:380px){
+    .timer{gap:5px}
+    .time-unit{width:calc(25% - 4px);padding:9px 1px 8px}
+    .time-label{font-size:.52rem;letter-spacing:.045em}
+    .cover-inner{padding-left:15px;padding-right:15px}
+    .home-view,.view{padding-left:18px;padding-right:18px}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+  /* Portada festiva: azul marino, dorado y destellos discretos. */
+  .cover{
+    background:
+      radial-gradient(circle at 12% 18%,rgba(255,220,146,.9) 0 1px,transparent 2px),
+      radial-gradient(circle at 82% 15%,rgba(255,234,184,.8) 0 1px,transparent 2px),
+      radial-gradient(circle at 88% 72%,rgba(255,220,146,.8) 0 1px,transparent 2px),
+      radial-gradient(circle at 20% 78%,rgba(255,234,184,.72) 0 1px,transparent 2px),
+      radial-gradient(ellipse at 50% 0%,rgba(202,164,91,.15),transparent 42%),
+      linear-gradient(145deg,#14243c 0%,#1b2e4c 52%,#101d32 100%);
+  }
+  .cover:before,.cover:after{
+    border-color:rgba(225,190,115,.22);
+    box-shadow:0 0 0 25px rgba(225,190,115,.035),0 0 34px rgba(210,170,91,.045);
+  }
+  .cover-inner{
+    color:#f8f1e4;
+    background:
+      radial-gradient(circle at 16% 10%,rgba(228,190,111,.12),transparent 28%),
+      radial-gradient(circle at 87% 87%,rgba(228,190,111,.08),transparent 26%),
+      linear-gradient(155deg,#1f314e 0%,#172741 100%);
+    border:1px solid rgba(223,188,112,.78);
+    box-shadow:0 18px 48px rgba(0,0,0,.28),0 0 0 5px rgba(221,185,107,.055);
+  }
+  .cover-inner:before{border-color:rgba(223,188,112,.28)}
+  .cover-sparkles{color:#e8c77e;font-size:.85rem;letter-spacing:.14em;margin:0 auto 12px;text-shadow:0 0 13px rgba(235,198,116,.26)}
+  .cover-ribbon{width:48px;height:3px;margin-bottom:20px;background:linear-gradient(90deg,transparent,#e3bf72,#fff0bf,#e3bf72,transparent);box-shadow:0 0 12px rgba(226,191,114,.22)}
+  .eyebrow{color:#e2c47f;letter-spacing:.14em}
+  .cover h1{color:#fff4dc;text-shadow:0 2px 20px rgba(231,191,107,.11)}
+  .cover-copy{color:#e3e5e8}
+  .cover-divider{background:linear-gradient(90deg,transparent,#a98a4e,#f0d38b,#a98a4e,transparent)}
+  .cover-divider:after{background:#e7c779;border-color:#f7e9bf;box-shadow:0 0 10px rgba(235,198,116,.25)}
+  .timer-heading{color:#e4d8bd;font-size:.8rem}
+  .time-unit{background:rgba(9,21,39,.4);border-color:rgba(214,179,105,.55);border-radius:4px;box-shadow:inset 0 0 14px rgba(229,191,111,.035)}
+  .time-number{color:#f1d48a}
+  .time-label{color:#d9d0bf}
+  .primary-btn{color:#1d2b40;background:linear-gradient(135deg,#f0d48c,#c5a15b);border-color:#f2d995;box-shadow:0 3px 0 rgba(5,14,28,.28),0 0 18px rgba(222,184,103,.10)}
+  .primary-btn:hover:not(:disabled){background:linear-gradient(135deg,#ffe3a0,#d3b06a)}
+  .primary-btn:disabled{background:linear-gradient(135deg,#b7a77f,#8f805f);border-color:#b9a77b;color:#223047;opacity:.74}
+  .preview-btn{background:rgba(255,255,255,.025);color:#ead8ac;border-color:rgba(222,190,123,.58)}
+  .preview-btn:hover{background:rgba(232,199,126,.09)}
+  .cover button:focus-visible{outline-color:#f0d48c}
+  @media(max-width:380px){.cover-sparkles{font-size:.75rem;letter-spacing:.08em}}
+
+
+
+  /* Los recuerdos tienen un acabado un poco más personal: letra más cómoda,
+     fechas como pequeñas etiquetas y una paleta que cambia tarjeta a tarjeta. */
+  .memory-card{
+    padding:22px 22px 21px;
+    border-radius:5px;
+    border-width:1px;
+    border-top-width:4px;
+    box-shadow:0 3px 0 rgba(90,68,42,.045);
+    --memory-accent:#c8b083;
+  }
+  .memory-card:nth-child(5n+1){
+    background:#fbf6eb;border-color:#e0d2bb;border-top-color:#c8b083;--memory-accent:#bd9a60;
+  }
+  .memory-card:nth-child(5n+2){
+    background:#f7eee7;border-color:#e0c9c0;border-top-color:#c99f9a;--memory-accent:#bd8985;
+  }
+  .memory-card:nth-child(5n+3){
+    background:#edf0e8;border-color:#d4dccd;border-top-color:#a9b99d;--memory-accent:#8ea27f;
+  }
+  .memory-card:nth-child(5n+4){
+    background:#eaf0f1;border-color:#d0dadd;border-top-color:#9bb5c0;--memory-accent:#7f9eaa;
+  }
+  .memory-card:nth-child(5n){
+    background:#efebf4;border-color:#d9d1e2;border-top-color:#b1a0c4;--memory-accent:#9a87b0;
+  }
+  /* Los recuerdos que marcan un cambio importante reciben un tono propio,
+     distinto del que tienen justo antes y después. */
+  .memory-card.real{
+    /* Conserva el color alternado de la tarjeta y destaca el borde sin repetir fondos. */
+    border-color:#cbd4c3;border-top-color:#95a98a;--memory-accent:#8ea27f;
+  }
+  .memory-card.christmas{
+    background:#f7efd9;border-color:#e5d5ae;border-top-color:#c6a35f;--memory-accent:#b48c40;
+  }
+  .memory-date{
+    display:inline-flex;align-items:center;width:auto;max-width:100%;
+    margin:0 0 12px;padding:4px 9px;
+    background:rgba(255,255,255,.56);border:1px solid rgba(145,120,85,.19);
+    border-radius:3px;color:#765a40;font-size:.76rem;line-height:1.4;
+    letter-spacing:.025em;text-transform:none;transform:none;
+  }
+  .memory-card:nth-child(even) .memory-date{transform:none}
+  .memory-card h4{
+    font:600 1.3rem/1.32 "Trebuchet MS",Arial,sans-serif;
+    letter-spacing:-.018em;color:#41423f;margin:0 0 12px;text-align:left;
+  }
+  .memory-card h4:after{
+    content:"";display:block;width:38px;height:2px;margin:10px 0 0;
+    border-radius:3px;background:var(--memory-accent);opacity:.8;
+  }
+  .memory-card p{font-size:.97rem;line-height:1.78;color:#56564f}
+  .memory-card details{margin-top:16px}
+  .memory-card summary{
+    font-size:.9rem;line-height:1.4;padding:7px 11px;
+    border-color:rgba(130,100,78,.32);background:rgba(255,250,241,.7);
+    border-radius:4px;color:#68454b;
+  }
+  .memory-card summary:after{font-size:1.1rem;color:var(--memory-accent)}
+  .memory-card details>p{font-size:.95rem;line-height:1.78;margin-top:13px;padding-top:13px;color:#56564f}
+  .memory-parts{gap:11px;margin-top:14px}
+  .memory-part{
+    background:rgba(255,255,255,.48);border-color:rgba(145,126,97,.2);
+    border-left:3px solid var(--memory-accent);padding:13px 14px;border-radius:3px 5px 5px 3px;
+  }
+  .memory-part strong{font-size:.94rem;line-height:1.45;color:#574640}
+  .memory-part p{font-size:.93rem;line-height:1.75}
+  .free-note{
+    border-radius:5px 3px 5px 3px;padding:22px 22px 23px;
+    border-top-width:4px;position:relative;
+  }
+  .free-note h4{
+    font:600 1.25rem/1.32 "Trebuchet MS",Arial,sans-serif;
+    letter-spacing:-.015em;color:#41423f;margin:0 0 11px;
+  }
+  .free-note p{font-size:.96rem;line-height:1.78;color:#56564f}
+  @media(max-width:760px){
+    .memory-card{padding:20px 19px 20px}
+    .memory-card h4{font-size:1.27rem}
+    .memory-card p,.memory-card details>p,.memory-part p,.free-note p{font-size:.96rem}
+    .memory-card summary{font-size:.9rem}
+    .free-note{padding:20px 19px 21px}
+  }
+
+  /* Los deseos comparten el acabado de las tarjetas de recuerdos. */
+  .wishes-intro{margin:18px auto 24px}
+  .wishes-grid .wish-card p + p{margin-top:12px}
+  @media(max-width:760px){
+    .wishes-grid .wish-card{padding:20px 19px 20px}
+  }
+
+</style>
+</head>
+<body>
+<section class="cover" id="cover" aria-label="Portada">
+  <div class="cover-inner">
+    <div class="cover-sparkles" aria-hidden="true">✦　✧　⋆　✧　✦</div>
+    <div class="cover-ribbon" aria-hidden="true"></div>
+    <div class="eyebrow">Un pequeño recuerdo para recibir el 2027</div>
+    <h1>Un año en pequeñas piezas</h1>
+    <p class="cover-copy">Hay momentos de este año que quiero guardar y cosas que me gustaría que supieras. Preparé este cuadernito para compartir contigo un poquito de todo eso.</p>
+    <div class="cover-divider" aria-hidden="true"></div>
+    <p class="timer-heading">Este cuaderno se desbloquea el 1 de enero de 2027 a las 12:00 a. m.</p>
+    <div class="timer" aria-label="Cuenta regresiva hasta la apertura">
+      <div class="time-unit"><span class="time-number" id="days">00</span><span class="time-label">Días</span></div>
+      <div class="time-unit"><span class="time-number" id="hours">00</span><span class="time-label">Horas</span></div>
+      <div class="time-unit"><span class="time-number" id="minutes">00</span><span class="time-label">Minutos</span></div>
+      <div class="time-unit"><span class="time-number" id="seconds">00</span><span class="time-label">Segundos</span></div>
+    </div>
+    <div class="cover-actions">
+      <button class="primary-btn" id="enterBtn" type="button" disabled>Abrir el cuaderno</button>
+      <button class="preview-btn" id="previewBtn" type="button">Entrar ahora (vista previa)</button>
+    </div>
+  </div>
+</section>
+
+<main class="app hidden" id="app">
+  <div class="book">
+    <header class="book-header">
+      <div class="brand">Un año en pequeñas piezas</div>
+      <div class="header-actions">
+        <div class="mini-date">Un cuaderno para despedir el 2026 y recibir el 2027</div>
+      </div>
+    </header>
+
+    <section class="view home-view" id="view-home">
+      <span class="small-script">Para Emili, con cariño</span>
+      <h2 class="home-title">Quería guardar un poquito de este año contigo.</h2>
+      <p class="home-intro">Aquí reuní tres cosas que significan mucho para mí: lo que deseo para ti, algunas cosas que he ido sintiendo y los momentos contigo que hicieron más bonito mi año. Cada parte guarda algo distinto de lo que me alegra haber compartido contigo.</p>
+      <div class="hand-rule" aria-hidden="true"></div>
+      <div class="choice-grid">
+        <button class="choice-card" data-open="view-deseos" type="button">
+          <div class="choice-content"><span class="choice-symbol" aria-hidden="true">☀</span><h2>Mis deseos para ti</h2><p>Lo que deseo que te acompañe en 2027 y las cosas bonitas que me gustaría que vivieras, tanto para ti como para nosotros.</p><span class="choice-link">Mis deseos ♡</span></div>
+        </button>
+        <button class="choice-card" data-open="view-pensamientos" type="button">
+          <div class="choice-content"><span class="choice-symbol" aria-hidden="true">♡</span><h2>Algo que quiero contarte</h2><p>Lo que fui descubriendo de ti, cómo cambió mi forma de ver algunas cosas y sentimientos que a veces me cuesta expresar hablando.</p><span class="choice-link">Unas palabras para ti ♡</span></div>
+        </button>
+        <button class="choice-card" data-open="view-recuerdos" type="button">
+          <div class="choice-content"><span class="choice-symbol" aria-hidden="true">✿</span><h2>Nuestros recuerdos</h2><p>Días que recuerdo con cariño y pequeños momentos contigo que hicieron especial mi año.</p><span class="choice-link">Volver a esos momentos ♡</span></div>
+        </button>
+      </div>
+      <div class="footer-sign">Con cariño, Paul</div>
+    </section>
+
+    <section class="view hidden wishes-view" id="view-deseos">
+      <div class="view-topline">Para el año que empieza</div>
+      <span class="small-script">Para ti y para nosotros</span>
+      <div class="memory-intro wishes-intro">Hay muchas cosas bonitas que deseo para ti en este nuevo año, y también algunas que me gustaría que viviéramos juntos. Quise reunirlas aquí porque ambas son importantes para mí: tu felicidad y la oportunidad de seguir compartiendo momentos contigo.</div>
+      <div class="memory-grid wishes-grid">
+        <article class="memory-card wish-card">
+          <h4>Deseo que este año te vaya muy bien</h4>
+          <p>Para este 2027, deseo de corazón que te vaya muy bien en todo lo que te propongas, que tengas tiempo para hacer las cosas que te gustan y que poco a poco puedas acercarte a tus sueños. Que incluso en tus días más difíciles encuentres algún motivo para estar feliz y momentos en los que puedas sentirte tranquila y disfrutar de las cosas buenas que te rodean.</p>
+          <p>También deseo que nunca te olvides de la gran persona que eres, de tus cualidades y de todo aquello que te hace ser tú. Que no dudes tanto de ti misma y recuerdes que eres capaz de lograr muchas cosas, incluso cuando algo no salga como esperabas. Me gustaría que este año pudieras sentirte orgullosa de tus logros, aprender cosas nuevas y disfrutar de cada paso que vayas dando, sin exigirte tener todo resuelto de inmediato.</p>
+          <p>Sobre todo, deseo que sea un año en el que te sientas bien contigo misma, que tengas momentos bonitos con las personas que quieres y que encuentres muchas razones para disfrutar de todo lo que venga.</p>
+        </article>
+        <article class="memory-card wish-card">
+          <h4>Todo lo bonito que quiero vivir contigo</h4>
+          <p>También deseo que durante este 2027 podamos pasar más tiempo juntos, compartir muchos momentos bonitos y crear nuevos recuerdos. Me gustaría que sigamos conociéndonos, que tengamos cada vez más confianza para hablar de lo que sentimos y que aprendamos a entendernos mejor.</p>
+          <p>También quiero seguir apoyándote en las cosas que hagas, escucharte cuando necesites hablar y estar para ti cuando tengas un día difícil o algo no salga como esperabas. Si alguna vez llegas a dudar de ti misma, me gustaría poder recordarte todo lo que eres capaz de hacer y acompañarte mientras encuentras la manera de seguir adelante.</p>
+          <p>Y así como quiero estar para ti en esos momentos, también deseo que sigamos cuidando lo nuestro con respeto, paciencia, cariño y confianza. Que podamos aprender poco a poco el uno del otro y disfrutar de todo lo que nos toque vivir juntos.</p>
+        </article>
+      </div>
+      <button class="back-to-home" data-open="view-home" type="button">Volver a las tres partes</button>
+    </section>
+
+    <section class="view hidden" id="view-pensamientos">
+      <div class="view-topline">Cosas que me he guardado</div>
+      <span class="small-script">Una parte más personal</span>
+      <h2 class="view-title">Algo que quiero contarte</h2>
+      <p class="view-lead">Desde que empezamos a conocernos he ido guardando pensamientos que no siempre me salen tan fácil cuando hablamos. Quería dejar aquí un poquito de lo que has significado para mí.</p>
+      <div class="letter-stack">
+        <article class="thought-paper">
+          <span class="little-label">Cuando empecé a conocerte</span>
+          <h3>Lo que fui descubriendo de ti</h3>
+          <p class="guide-copy">La primera vez que hablamos en persona fue por aquel trabajo de Filosofía. En ese momento no imaginaba que llegarías a ser alguien tan especial para mí. Poco a poco me nació querer saber cómo te había ido, cómo te sentías y conocerte un poquito más. A veces, hasta recibir un mensaje tuyo podía mejorarme el día sin que te dieras cuenta.</p>
+        </article>
+        <article class="thought-paper">
+          <span class="little-label">Algo que a veces me cuesta decir</span>
+          <h3>Lo mucho que me importas</h3>
+          <p class="guide-copy">A veces pienso demasiado cómo expresarte lo que siento, porque no quiero incomodarte ni hacerte sentir que tienes que responder de una manera determinada. Pero por cuidar tanto eso, a veces termino guardándome palabras que sí quisiera decirte. Me importas muchísimo, y aunque no siempre encuentre las palabras cuando estamos hablando, me alegra de verdad que seas parte de mi vida.</p>
+        </article>
+      </div>
+      <button class="back-to-home" data-open="view-home" type="button">Volver a las tres partes</button>
+    </section>
+
+    <section class="view hidden memory-view" id="view-recuerdos">
+      <h2 class="view-title">Nuestros recuerdos</h2>
+      <p class="view-lead">Hay días que recuerdo por lo que pasó y otros por los ratitos que compartimos. Quise guardar algunos de ellos porque hicieron más bonito mi año.</p>
+
+      <div class="section-kicker">Días que recuerdo</div>
+      <div class="memory-intro">Estos son algunos días que guardo con cariño, por lo que pasó y por lo que significaron para mí.</div>
+      <div class="memory-grid">
+        <article class="memory-card">
+          <span class="memory-date">8 de junio de 2026</span>
+          <h4>El primer regalo que te di</h4>
+          <p>Mi primer regalo para ti fue un libro que iba con tus gustos. Quería elegir algo que disfrutaras y que también tuviera un significado especial para mí.</p>
+          <details><summary>Leer un poco más</summary><p>No quería darte algo solo por cumplir. Me gustó la idea de escoger un libro pensando en ti y en algo que de verdad pudiera gustarte; fue una de las primeras maneras en que intenté demostrarte cuánto me importabas.</p></details>
+        </article>
+
+        <article class="memory-card real">
+          <span class="memory-date">21 de septiembre de 2026</span>
+          <h4>Las flores, mi primera carta y el primer abrazo que me diste</h4>
+          <p>Ese día te llevé flores por primera vez, te di mi primera carta y recibí tu primer abrazo. Antes de entregarte las flores estaba nervioso, pensando en cómo reaccionarías y si te gustarían; por eso recuerdo ese día con tanto cariño.</p>
+          <details><summary>Leer un poco más</summary>
+            <div class="memory-parts">
+              <div class="memory-part"><strong>La primera vez que te regalé flores</strong><p>Las elegí pensando en ti y, mientras me acercaba, me preguntaba si te gustarían. Quería demostrarte algo del cariño que todavía me costaba expresar en persona.</p></div>
+              <div class="memory-part"><strong>La primera carta que te di</strong><p>Te conté que a veces me costaba expresar ciertas cosas cuando hablábamos, pero que me gustaba volver a hablar contigo y ganar confianza. También quise que supieras cuánto apreciaba tu forma de ser, tu risa y tu sonrisa. No esperaba una respuesta; solo quería ser sincero contigo.</p></div>
+              <div class="memory-part"><strong>Nuestro primer abrazo</strong><p>Aunque fue un abrazo cortito, me hizo sentir feliz y querido. Todavía lo recuerdo con mucho cariño.</p></div>
+            </div>
+          </details>
+        </article>
+
+        <article class="memory-card">
+          <span class="memory-date">30 de septiembre de 2026</span>
+          <h4>Los Hot Wheels y tu primera carta</h4>
+          <p>Me regalaste dos carritos Hot Wheels y una carta hecha por ti. Fue la primera vez que alguien me regalaba una carta y, al leerla, me emocioné hasta llorar un poquito. Me conmovió poder saber lo que pensabas de mí.</p>
+          <details><summary>Leer un poco más</summary><p>Me contaste que, después de pensarlo mucho, te habías dado cuenta de que sí te gustaba y que te daba pena decírmelo en persona. Leerlo con tus propias palabras hizo que ese momento se me quedara muy grabado.</p></details>
+        </article>
+
+        <article class="memory-card">
+          <span class="memory-date">9 de octubre de 2026</span>
+          <h4>La pulsera que te regalé</h4>
+          <p>Te regalé una pulsera porque me gustaba la idea de que tuvieras algo que te recordara a mí y representara el cariño que estaba creciendo entre nosotros.</p>
+          <details><summary>Leer un poco más</summary><p>En ese momento no me animé a explicarte que también me gustaba imaginar que algún día tuviéramos algo que compartiéramos los dos. Ahora que somos novios, me gustaría retomar esa idea y encontrar algo que tenga ese significado para nosotros.</p></details>
+        </article>
+
+        <article class="memory-card">
+          <span class="memory-date">28 de octubre de 2026</span>
+          <h4>La carta sobre cómo empecé a sentir algo por ti</h4>
+          <p>Me preguntaste cómo había empezado a sentir algo por ti y te lo conté en una carta. En la portada también había un retrato tuyo, para que la carta tuviera algo que te representara.</p>
+          <details><summary>Leer un poco más</summary><p>Te conté que el trabajo de Filosofía fue la primera vez que hablamos en persona. Después me empezaron a dar ganas de saber más de ti: qué te gustaba, cómo eras y cómo te había ido en el día. Poco a poco, esas ganas de conocerte se convirtieron en un cariño que no esperaba.</p></details>
+        </article>
+
+        <article class="memory-card">
+          <span class="memory-date">11 de noviembre de 2026</span>
+          <h4>La carta con forma de ramito de flores</h4>
+          <p>Ese día te entregué una carta con forma de ramito de flores. Quise hacer algo distinto y dedicarle tiempo para que también llevara un poquito de mí.</p>
+          <details><summary>Leer un poco más</summary><p>A veces me costaba animarme a entregarte algo en persona, así que quise dedicar tiempo a preparar esa carta. En ella te escribí que deseaba que reconocieras las cosas buenas que hay en ti y te conté cómo conocerte me hizo prestar más atención a cómo te sentías y a lo que podía alegrarte el día.</p></details>
+        </article>
+
+        <article class="memory-card">
+          <span class="memory-date">19 de noviembre de 2026</span>
+          <h4>La primera carta digital que te escribí</h4>
+          <p>Ese día te compartí mi primera carta digital. Quería hacer algo diferente para ti y encontrar otra manera de expresar cosas que a veces me cuesta decir en persona.</p>
+          <details><summary>Leer un poco más</summary><p>Te escribí sobre las cosas que aprecio de ti, como tu forma de ser, tu risa y tu sonrisa. También quería que supieras lo importante que te habías vuelto para mí y que me gustaba seguir conociéndote.</p><p>Hay algo que nunca te conté: la idea de hacerte esa carta digital se me ocurrió alrededor de las tres de la mañana, cuando me desperté y recordé algunas de las cosas que tú me habías hecho. Entonces pensé que también quería preparar algo diferente para ti, algo que pudieras guardar y leer cuando quisieras.</p></details>
+        </article>
+
+        <article class="memory-card">
+          <span class="memory-date">27 de noviembre de 2026</span>
+          <h4>La carta en forma de flor y las galletas que te gustan</h4>
+          <p>Me esperaste a la salida y te acompañé hasta la parada de camiones. Allí te entregué la carta en forma de flor y las galletas que te gustan; me gustó poder darte algo que había preparado pensando en ti.</p>
+          <details><summary>Leer un poco más</summary><p>Elegí la flor porque me recordaba a la manera tan bonita en que te veía. Te escribí que deseaba que reconocieras lo bueno que hay en ti y que nunca te faltaran motivos para sentirte orgullosa de quien eres.</p></details>
+        </article>
+
+        <article class="memory-card">
+          <span class="memory-date">1 de diciembre de 2026</span>
+          <h4>La tarjetita con el gatito azul</h4>
+          <p>En una parte de la tarjeta te escribí que recordar alguna conversación o ratito contigo me hacía sonreír; en la otra estaba el gatito azul sosteniendo un corazón. Quise reunir el dibujo y esas palabras en una misma cartita.</p>
+          <details><summary>Leer un poco más</summary><p>En el corazón escribí: «¿Qué más puedo pedir, si yo te tengo a ti y tenerte a ti ya es tenerlo todo?». Quería que esa frase acompañara al gatito y expresara lo mucho que me alegraba tenerte en mi vida.</p></details>
+        </article>
+
+        <article class="memory-card">
+          <span class="memory-date">4 de diciembre de 2026</span>
+          <h4>El conejito con la flor y la carta en forma de corazón</h4>
+          <p>Ese día te di dos detalles: el conejito con la flor que se abría y una carta grande con forma de corazón. Cada uno llevaba algo distinto de lo que quería decirte.</p>
+          <details><summary>Leer un poco más</summary>
+            <div class="memory-parts">
+              <div class="memory-part"><strong>El conejito y la flor que se abría</strong><p>Te escribí que me había nacido hacerte ese detalle y que deseaba que te pasaran cosas bonitas y siempre encontraras algo que te alegrara el día.</p></div>
+              <div class="memory-part"><strong>La carta grande en forma de corazón</strong><p>Preparé la hoja con un aspecto antiguo usando agua de café y después le di forma de corazón. Te conté cuánto habías llegado a significar para mí, cómo me habían nacido ganas de mejorar y que a veces me guardaba palabras porque me costaba expresar todo lo que sentía.</p></div>
+            </div>
+          </details>
+        </article>
+
+        <article class="memory-card real">
+          <span class="memory-date">9 de diciembre de 2026</span>
+          <h4>El día en que nos hicimos novios</h4>
+          <p>El 9 de diciembre sentí mucha alegría al saber que ya éramos novios. Para mí, significó mucho que pudiéramos comenzar esta nueva etapa juntos y tener la oportunidad de seguir construyendo algo bonito entre nosotros.</p>
+          <details><summary>Leer un poco más</summary><p>Recuerdo que al principio estabas nerviosa y no te esperabas que te lo dijera, así que entiendo que no tuvieras una respuesta clara en ese momento. Después me dijiste que querías que lo nuestro fuera una relación sana. Por eso, quiero cuidar lo que tenemos con paciencia, respeto y cariño, escucharte cuando algo te preocupe y hacer mi parte para que ambos nos sintamos cómodos y felices en nuestra relación.</p></details>
+        </article>
+
+        <article class="memory-card christmas">
+          <span class="memory-date">25 de diciembre de 2026</span>
+          <h4>La carta para Navidad</h4>
+          <p>Ese día te entregué la carta navideña que había preparado para ti. No quería dejar pasar una fecha tan especial sin darte alguna sorpresa, aunque no pudiera estar cerca de ti. Por eso quise preparar algo diferente y compartir contigo un poquito de lo que siento.</p>
+          <details><summary>Leer un poco más</summary><p>En esa carta quise desearte una bonita Navidad junto a tu familia y contarte lo feliz que me hace haberte conocido y llegar a ser tu novio. También quería que supieras que preparé esa sorpresa pensando en ti y que me gustaría seguir compartiendo muchos momentos bonitos a tu lado.</p></details>
+        </article>
+      </div>
+
+      <div class="section-kicker">También guardo estos ratitos</div>
+      <div class="memory-intro">Entre clases, recesos y salidas, hubo momentos que esperaba con gusto porque me daban la oportunidad de estar un ratito más contigo.</div>
+      <div class="free-memories">
+        <article class="free-note"><h4>Acompañarte a la salida</h4><p>Caminar contigo un poco más al salir era una de esas partes del día que disfrutaba mucho.</p></article>
+        <article class="free-note"><h4>Hablar contigo en el receso</h4><p>Me gustaba que pudiéramos hablar de cualquier cosa durante el receso; disfrutaba tener ese ratito para estar contigo.</p></article>
+        <article class="free-note"><h4>Las veces que me esperabas</h4><p>Aprecio mucho las veces que me esperabas cuando todavía no terminaba mi clase. Saber que te quedabas para que saliéramos juntos y pudiéramos seguir hablando me alegraba mucho.</p></article>
+        <article class="free-note"><h4>Verte sonreír</h4><p>Me gustaba verte sonreír; a veces, eso bastaba para que un día normal se sintiera mucho mejor. Es una de esas imágenes tuyas que recuerdo con especial cariño.</p></article>
+      </div>
+      <button class="back-to-home" data-open="view-home" type="button">Volver a las tres partes</button>
+    </section>
+  </div>
+</main>
+<script>
+  (function(){
+    const byId = (id) => document.getElementById(id);
+    const cover = byId('cover');
+    const app = byId('app');
+    const enterBtn = byId('enterBtn');
+    const previewBtn = byId('previewBtn');
+    // Hora de Tabasco (UTC-06:00): 1 de enero de 2027 a las 12:00 a. m.
+    const unlockAt = new Date('2027-01-01T00:00:00-06:00').getTime();
+    let countdownInterval;
+
+    function showView(viewId){
+      document.querySelectorAll('.view').forEach(function(view){
+        view.classList.toggle('hidden', view.id !== viewId);
+      });
+      cover.classList.add('hidden');
+      app.classList.remove('hidden');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function showCover(){
+      app.classList.add('hidden');
+      cover.classList.remove('hidden');
+      updateCountdown();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function twoDigits(number){ return String(number).padStart(2,'0'); }
+
+    function updateCountdown(){
+      const remaining = Math.max(0, unlockAt - Date.now());
+      const totalSeconds = Math.floor(remaining / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      byId('days').textContent = twoDigits(days);
+      byId('hours').textContent = twoDigits(hours);
+      byId('minutes').textContent = twoDigits(minutes);
+      byId('seconds').textContent = twoDigits(seconds);
+
+      const isOpen = Date.now() >= unlockAt;
+      enterBtn.disabled = !isOpen;
+      enterBtn.textContent = 'Abrir el cuaderno';
+      if(isOpen && countdownInterval){
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+    }
+
+    enterBtn.addEventListener('click', function(){
+      if(Date.now() >= unlockAt) showView('view-home');
+    });
+    previewBtn.addEventListener('click', function(){ showView('view-home'); });
+    document.querySelectorAll('[data-open]').forEach(function(button){
+      button.addEventListener('click', function(){ showView(button.getAttribute('data-open')); });
+    });
+
+    updateCountdown();
+    if(Date.now() < unlockAt) countdownInterval = setInterval(updateCountdown, 1000);
+  })();
+</script>
+</body>
+</html>
